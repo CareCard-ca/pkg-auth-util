@@ -48,7 +48,7 @@ describe('TypeScript type definitions', () => {
     const { signingJwk, verificationJwks } = createParsedIdentity();
     const payload: JwtPayload = { sub: '123', roles: ['ad'], custom_claim: 'value' };
     const options: ServiceJwtOptions = {
-      issuer: 'ms-institutions',
+      issuer: 'ms-reviewer',
       audience: 'ms-auth',
       signingJwk,
       claims: { route: '/api/v1/ms-auth/users/by-ids' },
