@@ -36,7 +36,7 @@ describe('auth-util public API', function () {
 
   it('creates service tokens and bearer authorization headers', function () {
     const { signingJwk, verificationJwks } = parsedIdentity();
-    const options = { issuer: 'ms-auth', audience: 'ms-search', signingJwk };
+    const options = { issuer: 'ms-auth', audience: 'ms-reviewer', signingJwk };
     const token = jwtCreateServiceToken(options);
     const authorization = jwtCreateServiceAuthorizationHeader(options);
 

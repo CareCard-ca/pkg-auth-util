@@ -38,7 +38,7 @@ describe('JWK JWT rotation', function () {
     );
     const token = jwtCreateServiceToken({
       issuer: 'ms-auth',
-      audience: 'ms-search',
+      audience: 'ms-reviewer',
       signingJwk,
     });
 

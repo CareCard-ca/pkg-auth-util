@@ -50,7 +50,7 @@ describe('JWT creation', function () {
     const { signingJwk } = parsedIdentity();
     const token = jwtCreateServiceToken({
       issuer: 'ms-auth',
-      audience: ['ms-search', 'ms-documents'],
+      audience: ['ms-reviewer', 'ms-portfolio'],
       subject: 'service-subject',
       issuedAt: 1700000000000,
       expiresInSeconds: 60,
@@ -59,7 +59,7 @@ describe('JWT creation', function () {
     });
     const payload = jwtGetHeaderPayload(token).payload;
 
-    assert.deepStrictEqual(payload.aud, ['ms-search', 'ms-documents']);
+    assert.deepStrictEqual(payload.aud, ['ms-reviewer', 'ms-portfolio']);
     assert.strictEqual(payload.sub, 'service-subject');
     assert.strictEqual(payload.iat, 1700000000);
     assert.strictEqual(payload.exp, 1700000060);
@@ -68,15 +68,15 @@ describe('JWT creation', function () {
 
   for (const options of [
     {},
-    { issuer: '', audience: 'ms-search' },
+    { issuer: '', audience: 'ms-reviewer' },
     { issuer: 'ms-auth', audience: '' },
     { issuer: 'ms-auth', audience: [] },
     { issuer: 'ms-auth', audience: [''] },
-    { issuer: 'ms-auth', audience: 'ms-search', subject: '' },
-    { issuer: 'ms-auth', audience: 'ms-search', expiresInSeconds: 0 },
-    { issuer: 'ms-auth', audience: 'ms-search', expiresInSeconds: 1.5 },
-    { issuer: 'ms-auth', audience: 'ms-search', issuedAt: Number.NaN },
-    { issuer: 'ms-auth', audience: 'ms-search', claims: [] },
+    { issuer: 'ms-auth', audience: 'ms-reviewer', subject: '' },
+    { issuer: 'ms-auth', audience: 'ms-reviewer', expiresInSeconds: 0 },
+    { issuer: 'ms-auth', audience: 'ms-reviewer', expiresInSeconds: 1.5 },
+    { issuer: 'ms-auth', audience: 'ms-reviewer', issuedAt: Number.NaN },
+    { issuer: 'ms-auth', audience: 'ms-reviewer', claims: [] },
   ]) {
     it(`rejects invalid service token options ${JSON.stringify(options)}`, function () {
       const { signingJwk } = parsedIdentity();
