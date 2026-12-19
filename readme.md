@@ -86,13 +86,13 @@ const {
 const token = jwtCreateServiceToken({
   issuer: 'worker',
   audience: 'receiver',
-  signingJwk: institutionsSigningJwk,
+  signingJwk: reviewerSigningJwk,
 });
 
 const authorization = jwtCreateServiceAuthorizationHeader({
   issuer: 'worker',
   audience: 'receiver',
-  signingJwk: institutionsSigningJwk,
+  signingJwk: reviewerSigningJwk,
 });
 ```
 
